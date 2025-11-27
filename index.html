@@ -1,0 +1,179 @@
+<!--
+TIGER MEMAN (Calling 📞) - Single-file landing page
+How to use:
+1. Save this file as `index.html`.
+2. Replace the `TELEGRAM_LINK` constant in the script or the href of .btn-telegram.
+3. Replace avatar.png with your channel avatar or use an absolute URL.
+4. Open in browser or upload to Netlify / Vercel / any static host.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TIGER MEMAN — Calling 📞</title>
+  <style>
+    :root{
+      --bg:#071821;
+      --grid:#06222a;
+      --accent:#00ff7a; /* neon green */
+      --accent-2:#00e6b8;
+      --card:#0f2226;
+      --muted: #9bd8c9;
+      --glass: rgba(255,255,255,0.04);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(ellipse at top, rgba(0,50,60,0.35), transparent 20%), var(--bg);
+      color:#dffbf0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;align-items:center;justify-content:center;
+      padding:40px 20px;
+      box-sizing:border-box;
+    }
+
+    /* subtle grid overlay */
+    body::before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.35) 1px, transparent 1px);
+      background-size: 60px 60px, 60px 60px;
+      opacity:0.22;
+      mix-blend-mode:screen;
+      transform:translateZ(0);
+    }
+
+    .container{
+      width:100%;max-width:920px;z-index:1;text-align:center;
+    }
+
+    .profile{
+      display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;margin-bottom:18px;
+    }
+    .avatar{
+      width:120px;height:120px;border-radius:999px;overflow:hidden;border:6px solid rgba(0,230,184,0.06);
+      box-shadow:0 8px 30px rgba(0,230,184,0.06), 0 0 32px rgba(0,255,120,0.08) inset;
+      display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#052a2d,#09393a);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+
+    h1{margin:0;font-size:42px;letter-spacing:1px;color:var(--accent-2);text-shadow:0 6px 40px rgba(0,230,184,0.06);display:flex;gap:12px;align-items:center;justify-content:center}
+    h1 .crown{font-size:26px;margin-left:6px}
+
+    .subtitle{color:var(--muted);font-size:14px;margin-top:-6px}
+
+    .btn-telegram{display:inline-block;margin:18px auto;padding:16px 44px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#25D366);color:#04251f;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(0,255,160,0.12);border:1px solid rgba(255,255,255,0.04)}
+    .btn-telegram:active{transform:translateY(1px)}
+
+    .countdown-wrap{margin:28px auto 36px;max-width:620px;background:linear-gradient(180deg, rgba(0,255,160,0.04), rgba(0,0,0,0));padding:28px;border-radius:14px;box-shadow:0 6px 40px rgba(0,255,160,0.03);}
+    .countdown{
+      background:linear-gradient(180deg, rgba(0,255,160,0.02), rgba(0,0,0,0.05));
+      padding:28px;border-radius:12px;border:1px solid rgba(0,255,160,0.08);display:flex;flex-direction:column;align-items:center;gap:10px;
+      box-shadow:0 6px 40px rgba(0,255,160,0.02) inset;
+    }
+    .countdown .label{font-weight:700;color:var(--accent-2);}
+    .countdown .time{font-size:48px;font-weight:800;color:var(--accent);letter-spacing:2px;}
+    .sec{font-size:12px;color:var(--muted);letter-spacing:2px}
+
+    /* features grid */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:24px}
+    .card{
+      padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.02);backdrop-filter: blur(6px);box-shadow:0 6px 30px rgba(0,0,0,0.4);
+      text-align:left;color:var(--muted)
+    }
+    .card h3{margin:0 0 8px 0;color:var(--accent-2);font-size:16px}
+    .card p{margin:0;font-size:13px}
+
+    .bottom-cta{display:flex;justify-content:center;margin-top:36px}
+
+    footer{margin-top:42px;color:rgba(160,240,210,0.12);font-size:12px}
+
+    /* neon glow small accents */
+    .neon-ring{width:280px;height:28px;margin:24px auto;border-radius:24px;background:linear-gradient(90deg, rgba(0,255,160,0.06), rgba(0,255,160,0.02));box-shadow:0 8px 60px rgba(0,255,160,0.04)}
+
+    @media (max-width:520px){
+      h1{font-size:28px}
+      .avatar{width:96px;height:96px}
+      .countdown .time{font-size:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="profile">
+      <div class="avatar" title="TIGER MEMAN">
+        <!-- Put your avatar image in same folder named avatar.png or change src to absolute url -->
+        <img src="https://i.ibb.co/q3Zg2KQw/photo-2025-11-27-20-40-35.jpg" alt="avatar" onerror="this.src='https://via.placeholder.com/300x300.png?text=TIGER';this.style.objectFit='cover'" />
+      </div>
+      <h1>TIGER MEMAN <span class="crown">👑</span></h1>
+      <div class="subtitle">Calling 📞 — Cricket Tips, Match Calls & Live Flow</div>
+
+      <a class="btn-telegram" href="https://t.me/+GJr5SV_PmapkMjFl" id="joinBtn">Join Telegram Now</a>
+    </div>
+
+    <div class="countdown-wrap">
+      <div class="countdown">
+        <div class="label">Next Match Prediction Drop</div>
+        <div class="time" id="countdownValue">06</div>
+        <div class="sec">SECONDS</div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="card">
+        <h3>Sure Match Calls</h3>
+        <p>Daily 3–5 stable cricket predictions with match analysis and stake guidance.</p>
+      </div>
+      <div class="card">
+        <h3>Live Match Flow</h3>
+        <p>Momentum swings, over-by-over pressure, and live odds movement tracked in real-time.</p>
+      </div>
+      <div class="card">
+        <h3>Player Form Read</h3>
+        <p>Performance, fitness, and recent form signals monitored for accurate picks.</p>
+      </div>
+      <div class="card">
+        <h3>Perfect Cricket Zones</h3>
+        <p>Smart picks based on pitch, weather, and pattern tracking to maximize ROI.</p>
+      </div>
+    </div>
+
+    <div class="bottom-cta">
+      <a class="btn-telegram" href="https://t.me/+GJr5SV_PmapkMjFl" id="joinBtn2">Join Telegram Now</a>
+    </div>
+
+    <div class="neon-ring"></div>
+
+    <footer>© TIGER MEMAN — Calling 📞</footer>
+  </div>
+
+  <script>
+    // CONFIG: put your telegram link (t.me/yourchannel or https://t.me/yourchannel)
+    const TELEGRAM_LINK = 'https://t.me/+GJr5SV_PmapkMjFl';
+
+    // Connect buttons
+    document.getElementById('joinBtn').href = TELEGRAM_LINK;
+    document.getElementById('joinBtn2').href = TELEGRAM_LINK;
+
+    // Simple countdown that cycles from 10 to 0 then resets
+    const countdownEl = document.getElementById('countdownValue');
+    let counter = 6; // initial seconds visible in design
+    function tick(){
+      counter--;
+      if(counter < 0) counter = 10; // reset to simulate repeated drops
+      countdownEl.textContent = String(counter).padStart(2,'0');
+    }
+    setInterval(tick,1000);
+
+    // For share/meta when uploading to hosting
+    // You can replace avatar.png in the same folder, or change the <img> src to an online image.
+  </script>
+</body>
+</html>
